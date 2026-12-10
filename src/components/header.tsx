@@ -14,9 +14,8 @@ export default function Header({ onOpenResume }: { onOpenResume: () => void }) {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <header className="z-40 fixed top-0 left-0 right-0 no-print bg-[#D6C8B8]/85 dark:bg-espresso-950/85 backdrop-blur-md border-b border-espresso-800/10 dark:border-white/10">
-      <div className="mx-auto max-w-6xl px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-        {/* Left Editorial Brand Mark */}
+    <header className="z-40 fixed top-0 left-0 right-0 no-print bg-[#D6C8B8]/75 dark:bg-[#261E19]/80 backdrop-blur-md">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8 h-[4.25rem] flex items-center justify-between gap-4">
         <motion.a
           href="#home"
           onClick={() => {
@@ -25,10 +24,9 @@ export default function Header({ onOpenResume }: { onOpenResume: () => void }) {
           }}
           initial={{ opacity: 0, x: -12 }}
           animate={{ opacity: 1, x: 0 }}
-          className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-espresso-800 dark:text-linen-100 shrink-0"
+          className="font-serif text-[1.65rem] sm:text-[1.85rem] font-semibold tracking-tight text-terracotta-600 dark:text-[#E2A587] shrink-0"
         >
-          {profile.firstName}
-          <span className="text-terracotta-600 dark:text-[#D99B7E]">.</span>
+          {profile.firstName}.
         </motion.a>
 
         {/* Center Editorial Navigation Links */}
@@ -46,10 +44,10 @@ export default function Header({ onOpenResume }: { onOpenResume: () => void }) {
                   setActiveSection(link.name);
                   setTimeOfLastClick(Date.now());
                 }}
-                className={`relative py-1 text-xs font-medium tracking-wide transition ${
+                className={`relative py-1 text-[13px] font-medium tracking-wide transition ${
                   isActive
-                    ? "text-espresso-800 dark:text-white"
-                    : "text-espresso-700/80 hover:text-espresso-800 dark:text-linen-300/75 dark:hover:text-white"
+                    ? "text-espresso-800 dark:text-linen-50"
+                    : "text-terracotta-700/90 hover:text-espresso-800 dark:text-[#E2A587]/80 dark:hover:text-linen-50"
                 }`}
               >
                 {link.name}
@@ -72,7 +70,7 @@ export default function Header({ onOpenResume }: { onOpenResume: () => void }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="hidden sm:flex w-8 h-8 rounded-full border border-espresso-800/20 dark:border-white/15 items-center justify-center text-espresso-800 dark:text-linen-200 hover:bg-espresso-800 hover:text-linen-50 dark:hover:bg-white/10 transition"
+            className="hidden sm:flex w-8 h-8 rounded-full border border-terracotta-600/50 dark:border-[#E2A587]/40 items-center justify-center text-terracotta-700 dark:text-[#E2A587] hover:bg-terracotta-600 hover:text-linen-50 dark:hover:bg-[#E2A587] dark:hover:text-espresso-950 transition"
           >
             <FaGithub className="w-3.5 h-3.5" />
           </a>
@@ -82,7 +80,7 @@ export default function Header({ onOpenResume }: { onOpenResume: () => void }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="hidden sm:flex w-8 h-8 rounded-full border border-espresso-800/20 dark:border-white/15 items-center justify-center text-espresso-800 dark:text-linen-200 hover:bg-espresso-800 hover:text-linen-50 dark:hover:bg-white/10 transition"
+            className="hidden sm:flex w-8 h-8 rounded-full border border-terracotta-600/50 dark:border-[#E2A587]/40 items-center justify-center text-terracotta-700 dark:text-[#E2A587] hover:bg-terracotta-600 hover:text-linen-50 dark:hover:bg-[#E2A587] dark:hover:text-espresso-950 transition"
           >
             <FaLinkedinIn className="w-3.5 h-3.5" />
           </a>

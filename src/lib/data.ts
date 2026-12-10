@@ -41,6 +41,22 @@ export type ApkReleaseItem = {
   recommended?: boolean;
 };
 
+export const diagnoskinLinks = {
+  github: "https://github.com/Ateefa264/diagnoSkin",
+  releases: "https://github.com/Ateefa264/diagnoSkin/releases",
+} as const;
+
+export function getDiagnoskinApkHref(file: string): string {
+  const baseUrl = process.env.NEXT_PUBLIC_DIAGNOSKIN_APK_BASE_URL?.replace(
+    /\/+$/,
+    ""
+  );
+  if (baseUrl) {
+    return `${baseUrl}/${encodeURIComponent(file)}`;
+  }
+  return `/api/diagnoskin-apk?file=${encodeURIComponent(file)}`;
+}
+
 export const diagnoskinApks: ApkReleaseItem[] = [
   {
     file: "app-arm64-v8a-release.apk",

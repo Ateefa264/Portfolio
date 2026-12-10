@@ -34,12 +34,15 @@ export async function GET(request: NextRequest) {
   const filePath = path.resolve(apkDir, file);
 
   if (!fs.existsSync(filePath)) {
-    return NextResponse.json(
-      {
-        error: "APK file not found at local path.",
-        expectedPath: filePath,
-      },
-      { status: 404 }
+    const baseUrl = process.env.NEXT_PUBLIC_DIAGNOSKIN_APK_BASE_URL?.replace(
+      /\/+$/,
+      ""
+    );
+    if (baseUrl) {
+      return NextResponse.redirect(`${baseUrl}/${encodeURIComponent(file)}`);
+    }
+    return NextResponse.redirect(
+      "https://github.com/Ateefa264/diagnoSkin/releases"
     );
   }
 

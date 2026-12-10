@@ -27,6 +27,8 @@ import {
   khiladiGalleryImages,
   quickfixGalleryImages,
   diagnoskinApks,
+  diagnoskinLinks,
+  getDiagnoskinApkHref,
   ponchoLinks,
   quickfixLinks,
   GalleryImageItem,
@@ -289,9 +291,20 @@ export default function ProjectGallery({
                   </p>
                 </div>
               </div>
-              <span className="self-start sm:self-center rounded-full bg-linen-200 dark:bg-espresso-800 text-terracotta-700 dark:text-[#E2A587] px-3.5 py-1.5 text-xs font-mono shrink-0">
-                4 Release APKs Ready
-              </span>
+              <div className="flex flex-wrap items-center gap-2 self-start sm:self-center shrink-0">
+                <a
+                  href={diagnoskinLinks.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-espresso-700 hover:bg-terracotta-600 text-linen-50 px-3.5 py-1.5 text-xs font-semibold transition dark:bg-[#C97A57] dark:text-espresso-950"
+                >
+                  <FaGithub className="w-3.5 h-3.5" />
+                  <span>GitHub Repo</span>
+                </a>
+                <span className="rounded-full bg-linen-200 dark:bg-espresso-800 text-terracotta-700 dark:text-[#E2A587] px-3.5 py-1.5 text-xs font-mono">
+                  4 Release APKs
+                </span>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -347,23 +360,33 @@ export default function ProjectGallery({
             </div>
 
             <div className="rounded-2xl editorialBorder bg-linen-50 dark:bg-espresso-950 p-5">
-              <div className="mb-4">
-                <h5 className="font-serif text-base font-semibold text-espresso-800 dark:text-linen-100">
-                  Android APK Releases (4 Builds)
-                </h5>
-                <p className="text-xs text-espresso-600 dark:text-linen-300/75">
-                  Local release builds served from{" "}
-                  <code className="font-mono text-[11px]">
-                    D:\diagnoskin\build\app\outputs\flutter-apk
-                  </code>
-                </p>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h5 className="font-serif text-base font-semibold text-espresso-800 dark:text-linen-100">
+                    Android APK Releases (4 Builds)
+                  </h5>
+                  <p className="text-xs text-espresso-600 dark:text-linen-300/75">
+                    {process.env.NEXT_PUBLIC_DIAGNOSKIN_APK_BASE_URL
+                      ? "Served directly via external CDN release links."
+                      : "Served locally in dev; configure NEXT_PUBLIC_DIAGNOSKIN_APK_BASE_URL for GitHub Releases CDN."}
+                  </p>
+                </div>
+                <a
+                  href={diagnoskinLinks.releases}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-terracotta-600 hover:underline dark:text-[#D99B7E]"
+                >
+                  <span>All Releases</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {diagnoskinApks.map((apk) => (
                   <a
                     key={apk.file}
-                    href={`/api/diagnoskin-apk?file=${encodeURIComponent(apk.file)}`}
+                    href={getDiagnoskinApkHref(apk.file)}
                     download={apk.file}
                     className="group flex items-center justify-between gap-3 rounded-xl editorialBorder bg-linen-100/75 dark:bg-espresso-900 px-4 py-3 hover:border-terracotta-500/60 transition"
                   >

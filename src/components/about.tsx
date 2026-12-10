@@ -38,7 +38,7 @@ export default function About() {
               <span className="font-semibold text-espresso-800 dark:text-white">
                 Computer Science graduate from FAST(NUCES) - Lahore (2022–2026)
               </span>
-              , passionate about engineering mobile and web applications that
+              , passionate about engineering mobile, web applications and AI that
               feel intuitive, fast, and thoughtfully crafted.
             </p>
             <p>
@@ -46,11 +46,11 @@ export default function About() {
               <span className="font-medium text-espresso-800 dark:text-linen-100">
                 Telerelations (poncho.pk)
               </span>
-              , a 30+ screen cricket coaching app at{" "}
+              , an AI-powered coaching app at{" "}
               <span className="font-medium text-espresso-800 dark:text-linen-100">
                 Khiladi
               </span>
-              , native Kotlin Android apps at{" "}
+              , Kotlin Android apps at{" "}
               <span className="font-medium text-espresso-800 dark:text-linen-100">
                 Analyzinn Solutions
               </span>
@@ -58,7 +58,7 @@ export default function About() {
               <span className="font-medium text-espresso-800 dark:text-linen-100">
                 QuickFix
               </span>
-              ), and a 93%-accurate MobileNetV2 dermatology FYP (
+              ), and a machine learning dermatology FYP (
               <span className="font-medium text-espresso-800 dark:text-linen-100">
                 DiagnoSkin
               </span>
@@ -109,9 +109,9 @@ export default function About() {
             <div className="grid grid-cols-2 gap-3.5">
               {[
                 { stat: "poncho.pk", label: "Production Flutter App" },
-                { stat: "30+ Screens", label: "Khiladi Cricket App" },
-                { stat: "93% Acc", label: "DiagnoSkin CNN FYP" },
-                { stat: "+40% Lift", label: "QuickFix Socket.io" },
+                { stat: "Khiladi", label: "AI powered Coaching App" },
+                { stat: "DiagnoSkin", label: "AI powered Dermatology FYP" },
+                { stat: "QuickFix", label: "Real-time MERN Marketplace" },
               ].map((item) => (
                 <div
                   key={item.stat}
