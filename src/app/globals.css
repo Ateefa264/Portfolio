@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+.editorialBorder {
+  @apply border border-[#DDD1C2] dark:border-[#3A2F28];
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
