@@ -15,6 +15,7 @@ import { ThemeContextProvider } from "@/context/theme-context";
 import { profile } from "@/lib/data";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ateefa-hafeez.vercel.app"),
   title: `${profile.name} | Software Engineer`,
   description: `${profile.name} — ${profile.role} specializing in ${profile.specialization}. Based in ${profile.location}.`,
 };
