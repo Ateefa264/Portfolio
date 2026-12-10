@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Send, CheckCircle2, MapPin, Phone, Mail } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle, Loader2, MapPin, Phone, Mail } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import SectionHeading from "./section-heading";
 import { profile } from "@/lib/data";
@@ -15,24 +15,53 @@ export default function Contact() {
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [feedback, setFeedback] = useState("");
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
 
-    const emailSubject = encodeURIComponent(
-      subject.trim() || `Portfolio Inquiry from ${name.trim()}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
-    );
-    window.location.href = `mailto:${profile.email}?subject=${emailSubject}&body=${body}`;
-    setSubmitted(true);
-    setName("");
-    setEmail("");
-    setSubject("");
-    setMessage("");
+    setStatus("sending");
+    setFeedback("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          subject: subject.trim(),
+          message: message.trim(),
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        setStatus("error");
+        setFeedback(
+          data?.error ||
+            `Could not send right now. You can email ${profile.email} directly.`
+        );
+        return;
+      }
+
+      setStatus("sent");
+      setFeedback(
+        "Message sent! Note: if this is your very first test, check your Gmail inbox for a one-time FormSubmit activation link."
+      );
+      setName("");
+      setEmail("");
+      setSubject("");
+      setMessage("");
+    } catch {
+      setStatus("error");
+      setFeedback(
+        `Network error while sending. Please email ${profile.email} directly.`
+      );
+    }
   };
 
   return (
@@ -186,11 +215,16 @@ export default function Contact() {
             />
           </label>
 
-          <div className="flex items-center justify-between gap-4 pt-1">
-            {submitted ? (
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+            {status === "sent" ? (
               <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-emerald-700 dark:text-emerald-400">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>Your email client has been opened with your message.</span>
+                <span>{feedback}</span>
+              </p>
+            ) : status === "error" ? (
+              <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-rose-700 dark:text-rose-400">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{feedback}</span>
               </p>
             ) : (
               <span />
@@ -198,10 +232,20 @@ export default function Contact() {
 
             <button
               type="submit"
-              className="group inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-espresso-700 hover:bg-terracotta-600 text-linen-50 text-xs font-semibold uppercase tracking-wider transition dark:bg-[#C97A57] dark:text-espresso-950 dark:hover:bg-[#DFA083]"
+              disabled={status === "sending"}
+              className="group inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-espresso-700 hover:bg-terracotta-600 disabled:opacity-60 text-linen-50 text-xs font-semibold uppercase tracking-wider transition dark:bg-[#C97A57] dark:text-espresso-950 dark:hover:bg-[#DFA083]"
             >
-              <span>Get In Touch</span>
-              <Send className="w-3.5 h-3.5 opacity-90 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              {status === "sending" ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <span>Sending...</span>
+                </>
+              ) : (
+                <>
+                  <span>Get In Touch</span>
+                  <Send className="w-3.5 h-3.5 opacity-90 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </>
+              )}
             </button>
           </div>
         </form>
