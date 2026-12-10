@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
 
     const emailSubject = subject || `Portfolio Inquiry from ${name}`;
 
-    // Option 1: Send via Resend if RESEND_API_KEY is configured
+    // If RESEND_API_KEY is configured, send directly via Resend
     const resendApiKey = process.env.RESEND_API_KEY;
     if (resendApiKey) {
       const resendRes = await fetch("https://api.resend.com/emails", {
@@ -48,47 +48,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: true, provider: "resend" });
     }
 
-    // Option 2: Zero-config delivery via FormSubmit
-    const origin = request.headers.get("origin") || "https://ateefa-portfolio.vercel.app";
-    const formSubmitRes = await fetch(
-      `https://formsubmit.co/ajax/${encodeURIComponent(RECIPIENT_EMAIL)}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          Origin: origin,
-          Referer: origin,
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          _subject: emailSubject,
-          _replyto: email,
-          _template: "table",
-          message,
-        }),
-      }
-    );
-
-    const data = await formSubmitRes.json().catch(() => null);
-
-    if (!formSubmitRes.ok || data?.success === "false" || data?.success === false) {
-      return NextResponse.json(
-        {
-          error:
-            data?.message ||
-            "Could not deliver message right now. Please email ateefa.hafeez412@gmail.com directly.",
-        },
-        { status: 502 }
-      );
-    }
-
-    return NextResponse.json({
-      ok: true,
-      provider: "formsubmit",
-      message: data?.message || "Message sent!",
-    });
+    // Otherwise instruct client to submit directly via FormSubmit
+    return NextResponse.json({ ok: true, useClientFormSubmit: true });
   } catch {
     return NextResponse.json(
       { error: "Unexpected error sending message." },

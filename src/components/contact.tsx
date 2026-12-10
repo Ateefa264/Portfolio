@@ -26,7 +26,7 @@ export default function Contact() {
     setFeedback("");
 
     try {
-      const res = await fetch("/api/contact", {
+      const apiRes = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -37,21 +37,60 @@ export default function Contact() {
         }),
       });
 
-      const data = await res.json().catch(() => ({}));
+      const apiData = await apiRes.json().catch(() => ({}));
 
-      if (!res.ok) {
+      if (!apiRes.ok) {
         setStatus("error");
         setFeedback(
-          data?.error ||
+          apiData?.error ||
             `Could not send right now. You can email ${profile.email} directly.`
         );
         return;
       }
 
+      if (apiData?.useClientFormSubmit) {
+        const fsRes = await fetch(
+          `https://formsubmit.co/ajax/${encodeURIComponent(profile.email)}`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              name: name.trim(),
+              email: email.trim(),
+              _subject: subject.trim() || `Portfolio Inquiry from ${name.trim()}`,
+              _replyto: email.trim(),
+              _template: "table",
+              message: message.trim(),
+            }),
+          }
+        );
+
+        const fsData = await fsRes.json().catch(() => ({}));
+        const msg = String(fsData?.message ?? "");
+
+        if (msg.toLowerCase().includes("activation")) {
+          setStatus("sent");
+          setFeedback(
+            `One-time setup: FormSubmit sent an "Activate Form" link to ${profile.email}. Click it once, then resend.`
+          );
+          return;
+        }
+
+        if (!fsRes.ok || fsData?.success === false || fsData?.success === "false") {
+          setStatus("error");
+          setFeedback(
+            msg ||
+              `Could not deliver message right now. Please email ${profile.email} directly.`
+          );
+          return;
+        }
+      }
+
       setStatus("sent");
-      setFeedback(
-        "Message sent! Note: if this is your very first test, check your Gmail inbox for a one-time FormSubmit activation link."
-      );
+      setFeedback("Message sent! Thank you — Ateefa will receive it shortly.");
       setName("");
       setEmail("");
       setSubject("");
